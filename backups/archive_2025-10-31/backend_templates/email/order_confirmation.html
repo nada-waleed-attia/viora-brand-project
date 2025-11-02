@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد الطلب #{{ order.id }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+        .logo {
+            max-width: 150px;
+            margin-bottom: 15px;
+        }
+        .order-details, .shipping-info, .order-items {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .order-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            margin-left: 15px;
+            border-radius: 4px;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .item-price {
+            color: #e83e8c;
+            font-weight: bold;
+        }
+        .total {
+            text-align: left;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 0.9em;
+            color: #777;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #e83e8c;
+            color: white !important;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{{ url_for('static', filename='images/logo.png', _external=True) }}" alt="فيورا" class="logo">
+        <h1>شكراً لطلبك!</h1>
+        <p>تم استلام طلبك بنجاح وسيتم شحنه قريباً</p>
+    </div>
+    
+    <div class="order-details">
+        <h2>تفاصيل الطلب #{{ order.id }}</h2>
+        <p><strong>تاريخ الطلب:</strong> {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        <p><strong>حالة الطلب:</strong> قيد المعالجة</p>
+        <p><strong>طريقة الدفع:</strong> {{ order.payment_method|title }}</p>
+    </div>
+    
+    <div class="shipping-info">
+        <h2>معلومات الشحن</h2>
+        <p>{{ shipping.first_name }} {{ shipping.last_name }}</p>
+        <p>{{ shipping.address }}</p>
+        <p>{{ shipping.city }}, {{ shipping.country }}, {{ shipping.postal_code }}</p>
+        <p>الهاتف: {{ shipping.phone }}</p>
+        <p>البريد الإلكتروني: {{ shipping.email }}</p>
+    </div>
+    
+    <div class="order-items">
+        <h2>المنتجات المطلوبة</h2>
+        {% for item in order.items %}
+        <div class="order-item">
+            <div class="item-details">
+                <div class="item-name">{{ item.product.name }}</div>
+                <div>الكمية: {{ item.quantity }}</div>
+                <div class="item-price">{{ "%.2f"|format(item.price * item.quantity) }} ج.م</div>
+            </div>
+            <img src="{{ url_for('static', filename='images/products/' + item.product.image_url, _external=True) }}" 
+                 alt="{{ item.product.name }}" class="item-image">
+        </div>
+        {% endfor %}
+        
+        <div class="total">
+            <div>المجموع الفرعي: {{ "%.2f"|format(order.total_amount - 50) }} ج.م</div>
+            <div>الشحن: 50.00 ج.م</div>
+            <div style="font-size: 1.3em; margin-top: 10px;">
+                الإجمالي: {{ "%.2f"|format(order.total_amount) }} ج.م
+            </div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin: 30px 0;">
+        <a href="{{ url_for('main.orders', _external=True) }}" class="btn">تتبع طلبك</a>
+    </div>
+    
+    <div class="footer">
+        <p>شكراً لتسوقك مع فيورا</p>
+        <p>لأي استفسارات، لا تتردد في التواصل معنا على support@viora.com</p>
+        <p>© 2024 فيورا. جميع الحقوق محفوظة</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}سلة التسوق - فيورا{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">سلة التسوق</h1>
+            
+            {% if not cart_items %}
+                <div class="alert alert-info">
+                    <p class="mb-0">سلة التسوق فارغة. <a href="{{ url_for('main.products') }}" class="alert-link">تصفح المنتجات</a></p>
+                </div>
+            {% else %}
+                <div class="table-responsive">
+                    <table class="table
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th class="text-center">السعر</th>
+                                <th class="text-center">الكمية</th>
+                                <th class="text-center">المجموع</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart_items %}
+                                {% set product = item.product if current_user.is_authenticated else item['product'] %}
+                                {% set quantity = item.quantity if current_user.is_authenticated else item['quantity'] %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="{{ url_for('static', filename='images/products/' + product.image_url) }}" 
+                                                 alt="{{ product.name }}" 
+                                                 class="img-thumbnail me-3"
+                                                 style="width: 80px; height: 80px; object-fit: cover;">
+                                            <div>
+                                                <h6 class="mb-1">{{ product.name }}</h6>
+                                                <p class="text-muted mb-0">{{ product.category.name }}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="align-middle text-center">
+                                        {{ "%.2f"|format(product.price) }} ج.م
+                                    </td>
+                                    <td class="align-middle text-center">
+                                        <form action="{{ url_for('cart.update_cart', product_id=product.id) }}" method="POST" class="d-inline">
+                                            <div class="input-group input-group-sm" style="width: 120px;">
+                                                <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(this, -1)">-</button>
+                                                <input type="number" 
+                                                       name="quantity" 
+                                                       value="{{ quantity }}" 
+                                                       min="1" 
+                                                       max="{{ product.stock }}" 
+                                                       class="form-control text-center"
+                                                       onchange="this.form.submit()">
+                                                <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(this, 1)">+</button>
+                                            </div>
+                                        </form>
+                                    </td>
+                                    <td class="align-middle text-center">
+                                        {{ "%.2f"|format(product.price * quantity) }} ج.م
+                                    </td>
+                                    <td class="align-middle text-end">
+                                        <form action="{{ url_for('cart.remove_from_cart', product_id=product.id) }}" method="POST" class="d-inline">
+                                            <button type="submit" class="btn btn-link text-danger p-0">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" class="text-end fw-bold">المجموع الكلي:</td>
+                                <td class="text-center fw-bold">{{ "%.2f"|format(total) }} ج.م</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <a href="{{ url_for('main.products') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-right me-2"></i> متابعة التسوق
+                        </a>
+                    </div>
+                    <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                        {% if current_user.is_authenticated %}
+                            <a href="{{ url_for('checkout.shipping') }}" class="btn btn-primary">
+                                إتمام الطلب <i class="fas fa-arrow-left me-2"></i>
+                            </a>
+                        {% else %}
+                            <a href="{{ url_for('auth.login', next=url_for('cart.view_cart')) }}" class="btn btn-primary">
+                                تسجيل الدخول لإتمام الطلب <i class="fas fa-sign-in-alt me-2"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Update quantity buttons
+    function updateQuantity(button, change) {
+        const input = button.parentElement.querySelector('input[type="number"]');
+        const newValue = parseInt(input.value) + change;
+        
+        if (newValue >= parseInt(input.min) && newValue <= parseInt(input.max)) {
+            input.value = newValue;
+            input.dispatchEvent(new Event('change'));
+        }
+    }
+    
+    // Update cart count in navbar
+    function updateCartCount() {
+        fetch('{{ url_for("cart.get_cart_count") }}')
+            .then(response => response.json())
+            .then(data => {
+                document.querySelectorAll('.cart-count').forEach(element => {
+                    element.textContent = data.count;
+                });
+            });
+    }
+    
+    // Initialize cart count on page load
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+</script>
+{% endblock %}

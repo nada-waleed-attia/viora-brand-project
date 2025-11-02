@@ -1,0 +1,22 @@
+ open terminal= cd viora-main 
+1- python run_app.py
+2- run view_orders.py = python view_orders.py
+3- run view_orders.py summary = python view_orders.py summary 
+
+
+
+view_orders (
+    open DB Broser for SQLlite on pc (
+        طريقة عرض الطلبات في DB Browser for SQLite
+افتح الملف
+File > Open Database…
+اختاري الملف: c:\Users\22021\Downloads\viora-main\viora-main\app.db
+استعراض البيانات
+التبويب Browse Data
+من القائمة Table اختاري:
+web_orders لبيانات الطلب الأساسية
+web_order_items لعناصر كل طلب
+غيّري Table للتنقّل بين الجداول
+
+    ) 
+)

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحديث حالة الطلب #{{ order.id }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+        .logo {
+            max-width: 150px;
+            margin-bottom: 15px;
+        }
+        .status-update {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .status-icon {
+            font-size: 48px;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+        .order-details {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #e83e8c;
+            color: white !important;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 10px 5px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 0.9em;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{{ url_for('static', filename='images/logo.png', _external=True) }}" alt="فيورا" class="logo">
+        <h2>تحديث حالة الطلب</h2>
+    </div>
+    
+    <div class="status-update">
+        <div class="status-icon">
+            {% if status == 'shipped' %}
+                <i class="fas fa-truck"></i>
+            {% elif status == 'delivered' %}
+                <i class="fas fa-check-circle"></i>
+            {% elif status == 'cancelled' %}
+                <i class="fas fa-times-circle" style="color: #dc3545;"></i>
+            {% else %}
+                <i class="fas fa-sync-alt"></i>
+            {% endif %}
+        </div>
+        <h3>{{ status_message }}</h3>
+        <p>رقم الطلب: #{{ order.id }}</p>
+        
+        {% if status == 'shipped' %}
+            <p>تم شحن طلبك وسيصل إليك قريباً</p>
+        {% elif status == 'delivered' %}
+            <p>تم تسليم طلبك بنجاح. نتمنى أن تكون راضياً عن مشترياتك!</p>
+        {% elif status == 'cancelled' %}
+            <p>نعتذر عن أي إزعاج. إذا كنت بحاجة إلى مساعدة، فلا تتردد في التواصل معنا.</p>
+        {% else %}
+            <p>نقوم بمعالجة طلبك وسنخطرك بأي تحديثات إضافية.</p>
+        {% endif %}
+    </div>
+    
+    <div class="order-details">
+        <h3>تفاصيل الطلب</h3>
+        <p><strong>تاريخ الطلب:</strong> {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        <p><strong>طريقة الدفع:</strong> {{ order.payment_method|title }}</p>
+        <p><strong>حالة الطلب:</strong> 
+            <span style="color: 
+                {% if status == 'delivered' %}#28a745
+                {% elif status == 'shipped' %}#17a2b8
+                {% elif status == 'cancelled' %}#dc3545
+                {% else %}#6c757d{% endif %}
+            ">
+                {{ status_message }}
+            </span>
+        </p>
+        
+        <h4 style="margin-top: 20px;">المنتجات:</h4>
+        <ul style="padding-right: 0;">
+            {% for item in order.items %}
+            <li style="margin-bottom: 10px;">
+                {{ item.quantity }} × {{ item.product.name }} - {{ "%.2f"|format(item.price * item.quantity) }} ج.م
+            </li>
+            {% endfor %}
+        </ul>
+        
+        <div style="text-align: left; margin-top: 20px; font-weight: bold;">
+            <p>المجموع الفرعي: {{ "%.2f"|format(order.total_amount - 50) }} ج.م</p>
+            <p>الشحن: 50.00 ج.م</p>
+            <p style="font-size: 1.2em;">الإجمالي: {{ "%.2f"|format(order.total_amount) }} ج.م</p>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin: 30px 0;">
+        <a href="{{ url_for('main.order', order_id=order.id, _external=True) }}" class="btn">عرض تفاصيل الطلب</a>
+        <a href="{{ site_url }}" class="btn" style="background-color: #6c757d;">تصفح المزيد من المنتجات</a>
+    </div>
+    
+    <div class="footer">
+        <p>لأي استفسارات، لا تتردد في التواصل معنا على <a href="mailto:support@viora.com">support@viora.com</a></p>
+        <p>© {{ current_year }} {{ site_name }}. جميع الحقوق محفوظة</p>
+    </div>
+</body>
+</html>

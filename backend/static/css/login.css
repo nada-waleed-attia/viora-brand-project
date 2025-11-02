@@ -1,0 +1,221 @@
+/* Login page 3D styles (works with men.css navbar) */
+
+:root {
+  --main: rgb(241, 205, 137);
+  --dark: #1e2326;
+  --light: #faf7ef;
+  --card: #0f1316;
+}
+
+/* Keep navbar spacing from men.css; no body override here */
+
+.login-hero {
+  position: relative;
+  padding: 100px 20px 60px; /* extra top to breathe under fixed navbar */
+}
+
+/* Subtle vignette overlay to add depth over site's background */
+.login-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(1000px 400px at 80% 10%, rgba(0,0,0,.08), transparent 60%),
+              linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.12));
+  pointer-events: none;
+}
+
+.login-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+  gap: 24px;
+  max-width: 520px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+@media (max-width: 992px) {
+  .login-grid { grid-template-columns: 1fr; gap: 20px; max-width: 92vw; }
+}
+
+/* Decorative brand 3D card */
+.brand-card {
+  position: relative;
+  background: linear-gradient(135deg, #0b0f12, #151b20);
+  border-radius: 20px;
+  padding: 40px;
+  min-height: 320px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.04);
+  transform: none;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+.brand-logo {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--main);
+  letter-spacing: 2px;
+  text-shadow: 0 6px 18px rgba(241,205,137,.25);
+}
+
+.brand-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(6px);
+  opacity: .25;
+  transform: none;
+  will-change: auto;
+  animation: float 10s ease-in-out infinite;
+}
+
+.orb-1 { width: 220px; height: 220px; right: -30px; top: -30px; background: radial-gradient(circle at 30% 30%, var(--main), transparent 60%); }
+.orb-2 { width: 160px; height: 160px; left: -20px; bottom: 20px; background: radial-gradient(circle at 40% 40%, #8ac6ff, transparent 60%); animation-delay: .7s; }
+.orb-3 { width: 120px; height: 120px; right: 30%; bottom: -20px; background: radial-gradient(circle at 50% 50%, #ff9bd3, transparent 60%); animation-delay: 1.2s; }
+
+@keyframes float {
+  0%   { transform: translateZ(40px) translateY(0); }
+  50%  { transform: translateZ(40px) translateY(-14px); }
+  100% { transform: translateZ(40px) translateY(0); }
+}
+
+/* Login card with layered 3D effect */
+.login-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.22);
+  overflow: hidden;
+  transform: none;
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(241,205,137,.08), transparent 40%);
+  pointer-events: none;
+}
+
+.login-card-inner {
+  backdrop-filter: blur(10px);
+  background: rgba(17, 20, 23, .65);
+  padding: 32px 28px;
+}
+
+.login-header { text-align: center; margin-bottom: 18px; }
+.login-title {
+  margin: 0;
+  color: var(--main);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.login-sub { color: #d9d9d9; margin-top: 6px; font-size: 14px; }
+
+.login-form { display: grid; gap: 14px; }
+.input-group { display: grid; gap: 8px; }
+.input-group label { color: #e8e8e8; font-weight: 600; font-size: 13px; }
+
+.input-wrap {
+  display: grid;
+  grid-template-columns: 28px 1fr 36px;
+  align-items: center;
+  gap: 8px;
+  background: #0c0f12;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.06);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.03);
+  padding: 10px 12px;
+}
+
+.input-wrap i { color: #a8b0b7; }
+.input-wrap input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f2f2f2;
+  font-size: 14px;
+}
+
+.input-wrap .eye {
+  background: transparent;
+  border: none;
+  color: #a8b0b7;
+  cursor: pointer;
+}
+
+.login-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.remember { display: inline-flex; align-items: center; gap: 8px; color: #d0d0d0; font-size: 13px; }
+.forgot { color: var(--main); font-weight: 700; text-decoration: none; font-size: 13px; }
+
+/* 3D buttons */
+.btn-3d { 
+  display: inline-block; 
+  width: 100%;
+  border: none; 
+  border-radius: 12px; 
+  padding: 12px 16px; 
+  font-weight: 800; 
+  letter-spacing: .4px; 
+  cursor: pointer; 
+  transform: translateZ(0);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.btn-primary-3d {
+  background: linear-gradient(180deg, var(--main), #d9b26b);
+  color: #1b1b1b;
+  box-shadow: 0 8px 16px rgba(241,205,137,.25), 0 1px 0 #a18449 inset;
+}
+.btn-primary-3d:hover { transform: translateY(-1px); }
+.btn-primary-3d:active { transform: translateY(0); }
+
+.btn-secondary-3d {
+  margin-top: 10px;
+  background: linear-gradient(180deg, #2a3138, #1c2328);
+  color: #e9e9e9;
+  box-shadow: 0 8px 16px rgba(0,0,0,.25), 0 1px 0 rgba(255,255,255,.05) inset;
+}
+.btn-secondary-3d:hover { transform: translateY(-1px); }
+
+.or-divider {
+  position: relative; text-align: center; margin: 16px 0 6px;
+}
+.or-divider span { color: #bfbfbf; font-weight: 700; font-size: 12px; background: rgba(0,0,0,.35); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.06); }
+.or-divider::before, .or-divider::after { content: ""; position: absolute; top: 50%; width: 40%; height: 1px; background: rgba(255,255,255,.12); }
+.or-divider::before { right: 56%; }
+.or-divider::after  { left: 56%; }
+
+.social-login { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.social-btn {
+  border: 1px solid rgba(255,255,255,.1);
+  background: #0c0f12;
+  color: #eaeaea;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 700;
+}
+.social-btn i { margin-inline-end: 8px; }
+
+/* Mobile tweaks */
+@media (max-width: 576px) {
+  .login-hero { padding: 90px 14px 40px; }
+  .login-card-inner { padding: 24px 18px; }
+  .brand-card { min-height: 220px; }
+  .brand-logo { font-size: 32px; }
+}

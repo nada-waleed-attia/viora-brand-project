@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIORA - تسجيل الدخول</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normalize.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<section class="login-hero">
+  <div class="login-grid">
+    <div class="login-card" role="form" aria-label="Login form">
+      <div class="login-card-inner">
+        <div class="login-header">
+          <h1 class="login-title">تسجيل الدخول</h1>
+          <p class="login-sub">مرحبًا بك في VIORA</p>
+        </div>
+
+        <form class="login-form" onsubmit="event.preventDefault();">
+          <div class="input-group">
+            <label for="username">Username</label>
+            <div class="input-wrap">
+              <i class="fa-regular fa-user"></i>
+              <input id="username" type="text" placeholder="Enter Username" required />
+              <span></span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input id="password" type="password" placeholder="Enter Password" required />
+              <button type="button" class="eye" onclick="this.classList.toggle('show'); const p=document.getElementById('password'); p.type = p.type==='password'?'text':'password';" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-actions">
+            <label class="remember">
+              <input type="checkbox" checked />
+              <span>Remember me</span>
+            </label>
+            <a class="forgot" href="#">Forgot password?</a>
+          </div>
+
+          <button class="btn-3d btn-primary-3d" type="submit">Login</button>
+          <button class="btn-3d btn-secondary-3d" type="button" onclick="location.href='viora.html'">إلغاء</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Start Contact -->
+<div class="contact" id="contact">
+    <div class="container">
+        <h2 class="special-heading">Get In Touch</h2>
+        <p>We'd Love to Hear From You</p>
+        <div class="info">
+            <p class="label">For inquiries, orders, or assistance, please contact us:</p>
+            <div class="contact-methods">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:info@viora.com?subject=Inquiry" class="link">info@viora.com</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <a href="tel:+201111111111" class="link">+201111111111</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>123 Perfume Street, Cairo, Egypt</span>
+                </div>
+            </div>
+            <div class="social">
+                <p>Connect With Us</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                </div>
+        </div>
+    </div>
+</div>
+<!-- End Contact -->
+
+<!-- Start Footer -->
+<div class="footer">
+    &copy; 2023 <span>Viora</span> All Right Reserved
+</div>
+<!-- End Footer -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/announcement.js"></script>
+<script src="/static/js/cart.js"></script>
+
+</body>
+</html>

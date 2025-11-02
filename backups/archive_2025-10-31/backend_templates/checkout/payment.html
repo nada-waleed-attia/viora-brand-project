@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}الدفع - فيورا{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Payment Form -->
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">طريقة الدفع</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" id="payment-form">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-4">
+                            <h5 class="mb-3">معلومات البطاقة</h5>
+                            
+                            <div class="row">
+                                <div class="col-12 mb-3">
+                                    {{ form.card_number.label(class="form-label") }}
+                                    <div class="input-group">
+                                        {{ form.card_number(class="form-control" + (' is-invalid' if form.card_number.errors else ''), placeholder="1234 5678 9012 3456", dir='ltr') }}
+                                        <span class="input-group-text"><i class="far fa-credit-card"></i></span>
+                                        {% if form.card_number.errors %}
+                                            <div class="invalid-feedback">
+                                                {{ form.card_number.errors[0] }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ form.card_holder.label(class="form-label") }}
+                                    {{ form.card_holder(class="form-control" + (' is-invalid' if form.card_holder.errors else '')) }}
+                                    {% if form.card_holder.errors %}
+                                        <div class="invalid-feedback">
+                                            {{ form.card_holder.errors[0] }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="col-md-3 mb-3">
+                                    {{ form.expiry_date.label(class="form-label") }}
+                                    {{ form.expiry_date(class="form-control" + (' is-invalid' if form.expiry_date.errors else ''), placeholder="MM/YY", dir='ltr') }}
+                                    {% if form.expiry_date.errors %}
+                                        <div class="invalid-feedback">
+                                            {{ form.expiry_date.errors[0] }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="col-md-3 mb-3">
+                                    {{ form.cvv.label(class="form-label") }}
+                                    {{ form.cvv(class="form-control" + (' is-invalid' if form.cvv.errors else ''), placeholder="123", dir='ltr') }}
+                                    {% if form.cvv.errors %}
+                                        <div class="invalid-feedback">
+                                            {{ form.cvv.errors[0] }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="form-check mb-4">
+                                {{ form.save_card(class="form-check-input") }}
+                                {{ form.save_card.label(class="form-check-label") }}
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <i class="fas fa-lock me-2"></i>
+                                بيانات الدفع مشفرة وآمنة. لن نقوم بتخزين معلومات بطاقتك الائتمانية.
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('checkout.shipping') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-right me-2"></i> عودة
+                            </a>
+                            <button type="submit" class="btn btn-primary" id="submit-button">
+                                <span id="button-text">إتمام الطلب</span>
+                                <span id="spinner" class="spinner-border spinner-border-sm d-none" role="status">
+                                    <span class="visually-hidden">جاري التحميل...</span>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">طرق دفع آمنة</h5>
+                    <div class="d-flex flex-wrap gap-3">
+                        <img src="{{ url_for('static', filename='images/visa.png') }}" alt="Visa" style="height: 30px;">
+                        <img src="{{ url_for('static', filename='images/mastercard.png') }}" alt="Mastercard" style="height: 30px;">
+                        <img src="{{ url_for('static', filename='images/mada.png') }}" alt="Mada" style="height: 30px;">
+                        <img src="{{ url_for('static', filename='images/apple-pay.png') }}" alt="Apple Pay" style="height: 30px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Order Summary -->
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">ملخص الطلب</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>المجموع الفرعي:</span>
+                        <span>{{ "%.2f"|format(subtotal) }} ج.م</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>الشحن:</span>
+                        <span>{{ "%.2f"|format(shipping_cost) }} ج.م</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold fs-5">
+                        <span>الإجمالي:</span>
+                        <span>{{ "%.2f"|format(total) }} ج.م</span>
+                    </div>
+                    <hr>
+                    <h6 class="mb-3">عنوان الشحن</h6>
+                    {% set shipping = current_user.shipping_address|from_json %}
+                    <address class="mb-0">
+                        {{ shipping.first_name }} {{ shipping.last_name }}<br>
+                        {{ shipping.address }}<br>
+                        {{ shipping.city }}, {{ shipping.country }}<br>
+                        {{ shipping.postal_code }}<br>
+                        <i class="fas fa-phone me-2"></i> {{ shipping.phone }}
+                    </address>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">سياسة الإرجاع</h6>
+                    <p class="small text-muted">
+                        يمكنك إرجاع المنتجات خلال 14 يومًا من استلام الطلب. يرجى قراءة <a href="{{ url_for('main.return_policy') }}">سياسة الإرجاع</a> بالكامل.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Format card number
+    document.getElementById('{{ form.card_number.id }}').addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+        e.target.value = value.trim();
+    });
+    
+    // Format expiry date
+    document.getElementById('{{ form.expiry_date.id }}').addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 2) {
+            value = value.substring(0, 2) + '/' + value.substring(2, 4);
+        }
+        e.target.value = value;
+    });
+    
+    // Form submission
+    document.getElementById('payment-form').addEventListener('submit', function() {
+        const button = document.getElementById('submit-button');
+        const buttonText = document.getElementById('button-text');
+        const spinner = document.getElementById('spinner');
+        
+        button.disabled = true;
+        buttonText.textContent = 'جاري معالجة الدفع...';
+        spinner.classList.remove('d-none');
+    });
+</script>
+{% endblock %}

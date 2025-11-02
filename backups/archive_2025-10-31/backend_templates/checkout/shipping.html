@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}معلومات الشحن - فيورا{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">معلومات الشحن</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('checkout.shipping') }}">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.first_name.label(class="form-label") }}
+                                {{ form.first_name(class="form-control" + (' is-invalid' if form.first_name.errors else '')) }}
+                                {% if form.first_name.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.first_name.errors[0] }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                {{ form.last_name.label(class="form-label") }}
+                                {{ form.last_name(class="form-control" + (' is-invalid' if form.last_name.errors else '')) }}
+                                {% if form.last_name.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.last_name.errors[0] }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.email.label(class="form-label") }}
+                                {{ form.email(class="form-control" + (' is-invalid' if form.email.errors else ''), dir='ltr') }}
+                                {% if form.email.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.email.errors[0] }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                {{ form.phone.label(class="form-label") }}
+                                {{ form.phone(class="form-control" + (' is-invalid' if form.phone.errors else ''), dir='ltr') }}
+                                {% if form.phone.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.phone.errors[0] }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.address.label(class="form-label") }}
+                            {{ form.address(class="form-control" + (' is-invalid' if form.address.errors else ''), rows=3) }}
+                            {% if form.address.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.address.errors[0] }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                {{ form.city.label(class="form-label") }}
+                                {{ form.city(class="form-control" + (' is-invalid' if form.city.errors else '')) }}
+                                {% if form.city.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.city.errors[0] }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.country.label(class="form-label") }}
+                                {{ form.country(class="form-select" + (' is-invalid' if form.country.errors else '')) }}
+                                {% if form.country.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.country.errors[0] }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                {{ form.postal_code.label(class="form-label") }}
+                                {{ form.postal_code(class="form-control" + (' is-invalid' if form.postal_code.errors else ''), dir='ltr') }}
+                                {% if form.postal_code.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.postal_code.errors[0] }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.notes.label(class="form-label") }}
+                            {{ form.notes(class="form-control", rows=2) }}
+                        </div>
+                        
+                        <div class="form-check mb-4">
+                            {{ form.save_info(class="form-check-input") }}
+                            {{ form.save_info.label(class="form-check-label") }}
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('cart.view_cart') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-right me-2"></i> عودة إلى السلة
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                متابعة إلى الدفع <i class="fas fa-arrow-left me-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Add country options dynamically
+    document.addEventListener('DOMContentLoaded', function() {
+        const countries = [
+            'مصر', 'السعودية', 'الإمارات', 'الكويت', 'قطر',
+            'عمان', 'البحرين', 'العراق', 'الأردن', 'لبنان',
+            'سوريا', 'اليمن', 'فلسطين', 'ليبيا', 'الجزائر',
+            'المغرب', 'تونس', 'السودان', 'الصومال', 'جيبوتي',
+            'موريتانيا', 'جزر القمر', 'أخرى'
+        ];
+        
+        const countrySelect = document.getElementById('{{ form.country.id }}');
+        
+        countries.forEach(country => {
+            const option = document.createElement('option');
+            option.value = country;
+            option.textContent = country;
+            countrySelect.appendChild(option);
+        });
+        
+        // Set default country to Egypt
+        countrySelect.value = 'مصر';
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}تأكيد الطلب - فيورا{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">شكراً لطلبك!</h4>
+                </div>
+                <div class="card-body text-center py-4">
+                    <div class="mb-4">
+                        <div class="icon-success mb-3">
+                            <i class="fas fa-check-circle fa-5x text-success"></i>
+                        </div>
+                        <h3>تم استلام طلبك بنجاح</h3>
+                        <p class="lead">رقم الطلب: <strong>#{{ order.id }}</strong></p>
+                        <p class="text-muted">سيصلك تأكيد بالبريد الإلكتروني قريباً</p>
+                    </div>
+                    
+                    <div class="row text-start mb-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">معلومات الطلب</h6>
+                                    <p class="mb-1">
+                                        <strong>تاريخ الطلب:</strong> 
+                                        {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}
+                                    </p>
+                                    <p class="mb-1">
+                                        <strong>حالة الطلب:</strong>
+                                        <span class="badge bg-{{ 'success' if order.status == 'completed' else 'warning' }}">
+                                            {{ order.status|title }}
+                                        </span>
+                                    </p>
+                                    <p class="mb-1">
+                                        <strong>طريقة الدفع:</strong> 
+                                        {{ order.payment_method|title }}
+                                    </p>
+                                    <p class="mb-0">
+                                        <strong>المجموع:</strong> 
+                                        {{ "%.2f"|format(order.total_amount) }} ج.م
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">عنوان الشحن</h6>
+                                    {% set shipping = order.shipping_address|from_json %}
+                                    <address class="mb-0">
+                                        {{ shipping.first_name }} {{ shipping.last_name }}<br>
+                                        {{ shipping.address }}<br>
+                                        {{ shipping.city }}, {{ shipping.country }}<br>
+                                        {{ shipping.postal_code }}<br>
+                                        <i class="fas fa-phone me-2"></i> {{ shipping.phone }}
+                                    </address>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>المنتج</th>
+                                            <th class="text-center">الكمية</th>
+                                            <th class="text-end">المجموع</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in order.items %}
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="{{ url_for('static', filename='images/products/' + item.product.image_url) }}" 
+                                                             alt="{{ item.product.name }}" 
+                                                             class="img-thumbnail me-3"
+                                                             style="width: 60px; height: 60px; object-fit: cover;">
+                                                        <div>
+                                                            <h6 class="mb-1">{{ item.product.name }}</h6>
+                                                            <p class="text-muted mb-0">{{ item.product.category.name }}</p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="align-middle text-center">{{ item.quantity }}</td>
+                                                <td class="align-middle text-end">
+                                                    {{ "%.2f"|format(item.price * item.quantity) }} ج.م
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="2" class="text-end fw-bold">المجموع الفرعي:</td>
+                                            <td class="text-end">{{ "%.2f"|format(order.total_amount - 50) }} ج.م</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" class="text-end fw-bold">الشحن:</td>
+                                            <td class="text-end">50.00 ج.م</td>
+                                        </tr>
+                                        <tr class="table-active">
+                                            <td colspan="2" class="text-end fw-bold">الإجمالي:</td>
+                                            <td class="text-end fw-bold">{{ "%.2f"|format(order.total_amount) }} ج.م</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{{ url_for('main.index') }}" class="btn btn-outline-primary">
+                            <i class="fas fa-home me-2"></i> العودة للصفحة الرئيسية
+                        </a>
+                        <a href="{{ url_for('main.orders') }}" class="btn btn-primary">
+                            <i class="fas fa-box me-2"></i> عرض طلباتي
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+    .icon-success {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 20px;
+        background-color: #e8f5e9;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .card {
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+    
+    .card-header {
+        border-bottom: none;
+    }
+</style>
+{% endblock %}
